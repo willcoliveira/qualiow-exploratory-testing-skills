@@ -44,7 +44,7 @@ jobs:
           fetch-depth: 0 # the annotated tag object and origin/main
           persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           package-manager-cache: false # a release build restores nothing
@@ -188,7 +188,7 @@ jobs:
       # Node 24 >= 24.5.0 bundles npm >= 11.5.1, the first npm that exchanges the
       # OIDC token for a publish token. No registry-url: npm's default registry is
       # npmjs.org, and nothing here needs a token in an .npmrc.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           package-manager-cache: false
