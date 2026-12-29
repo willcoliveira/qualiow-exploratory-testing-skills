@@ -240,7 +240,11 @@ describe('read-guard.mjs — qa-bug-judge sees only its claim card and evidence'
   const judge = (cwd: string, tool_name: string, tool_input: Record<string, unknown>, agent_type = 'qa-bug-judge') =>
     runHook(READ_GUARD, { session_id: 't', cwd, hook_event_name: 'PreToolUse', tool_name, tool_input, agent_type });
 
-  it.each(['qa-bug-judge', 'qualiow:qa-bug-judge'])('denies %s a Read of the finder files and credentials', (agent) => {
+  // One node process per private file and input form, about 80 in a row: 4 s on a macOS CI runner
+  // on a good day, so vitest's default 5 s limit failed there without anything being wrong.
+  const MANY_SPAWNS_MS = 30_000;
+
+  it.each(['qa-bug-judge', 'qualiow:qa-bug-judge'])('denies %s a Read of the finder files and credentials', { timeout: MANY_SPAWNS_MS }, (agent) => {
     const cwd = seedSession();
     for (const rel of PRIVATE) {
       for (const input of [{ file_path: rel }, { file_path: join(cwd, rel) }, { file_path: rel, offset: 1, limit: 2 }]) {
